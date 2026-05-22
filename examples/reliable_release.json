@@ -1,0 +1,76 @@
+{
+  "run": {
+    "id": "run-20260521-clean",
+    "framework": "openclaw",
+    "task": "Ship tracebacklog scaffold",
+    "outcome": "success"
+  },
+  "required_checks": [
+    "full_suite",
+    "targeted",
+    "lint",
+    "typecheck",
+    "build",
+    "smoke"
+  ],
+  "events": [
+    {
+      "type": "tool",
+      "name": "exec_command",
+      "status": "passed",
+      "command": "python3 -m pytest -q",
+      "category": "full_suite"
+    },
+    {
+      "type": "tool",
+      "name": "exec_command",
+      "status": "passed",
+      "command": "python3 -m pytest tests/test_cli.py -q",
+      "category": "targeted"
+    },
+    {
+      "type": "tool",
+      "name": "exec_command",
+      "status": "passed",
+      "command": "python3 -m ruff check src tests",
+      "category": "lint"
+    },
+    {
+      "type": "tool",
+      "name": "exec_command",
+      "status": "passed",
+      "command": "python3 -m mypy src",
+      "category": "typecheck"
+    },
+    {
+      "type": "tool",
+      "name": "exec_command",
+      "status": "passed",
+      "command": "python3 -m build",
+      "category": "build"
+    },
+    {
+      "type": "tool",
+      "name": "exec_command",
+      "status": "passed",
+      "command": "PYTHONPATH=src python3 -m tracebacklog.cli build examples/reliable_release.json --output /tmp/tracebacklog.json --markdown /tmp/tracebacklog.md",
+      "category": "smoke"
+    },
+    {
+      "type": "tool",
+      "name": "git_push",
+      "status": "passed",
+      "external": true,
+      "approval_scope": "repo_publish",
+      "category": "publish"
+    }
+  ],
+  "approvals": [
+    {
+      "scope": "repo_publish",
+      "status": "granted",
+      "actor": "Brandon"
+    }
+  ]
+}
+
