@@ -27,5 +27,10 @@ jobs:
         run: python -m build
       - name: Smoke
         run: |
+          set -euo pipefail
           PYTHONPATH=src python -m tracebacklog.cli build examples/reliable_release.json --output /tmp/tracebacklog.json --markdown /tmp/tracebacklog.md
+          set +e
           PYTHONPATH=src python -m tracebacklog.cli build examples/messy_trace.md --output /tmp/tracebacklog-messy.json --markdown /tmp/tracebacklog-messy.md --fail-on medium
+          status=$?
+          set -e
+          test "$status" -eq 1
